@@ -60,7 +60,8 @@ class EditForm implements FieldDefinitionInterface
                     ->label($this->trans('contact.field.phone'));
 
                 $form->add('url', UrlField::class)
-                    ->label($this->trans('contact.field.url'));
+                    ->label($this->trans('contact.field.url'))
+                    ->addValidator('regex(regex:"#^https?://.+$#i", type:match)');
 
                 $form->add('content', TextareaField::class)
                     ->label($this->trans('contact.field.content'))
