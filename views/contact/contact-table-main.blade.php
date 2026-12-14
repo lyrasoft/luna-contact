@@ -108,9 +108,10 @@ use Windwalker\Core\Router\SystemUri;
                 @lang('contact.field.url')
             </th>
             <td>
-                @if (trim($item->url))
-                    <a href="{{ $item->url }}" target="_blank">
-                        {{ $item->url }}
+                @php($url = trim($item->url))
+                @if (in_array(strtolower((string) parse_url($url, PHP_URL_SCHEME)), ['http', 'https'], true))
+                    <a href="{{ $url }}" target="_blank" rel="noopener noreferrer">
+                        {{ $url }}
                     </a>
                 @else
                     -
